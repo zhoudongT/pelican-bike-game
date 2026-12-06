@@ -629,7 +629,7 @@
     switch (type) {
       case 'rock': { const s = rand(0.85, 1.1); return { type, lane, x, z, w: 1.3 * s, d: 1.1 * s, h: 0.75 * s, s, rot: rand(0, 6) }; }
       case 'crate': return { type, lane, x, z, w: 1.0, d: 1.0, h: 1.0, n: 1 };
-      case 'stack': return { type: 'crate', lane, x, z, w: 1.0, d: 1.0, h: 2.0, n: 2 };
+      case 'stack': return { type: 'crate', lane, x, z, w: 1.0, d: 1.0, h: 2.6, n: 2 }; // taller hitbox than jump peak: lane change only
       case 'cone': return { type, lane, x, z, w: 0.7, d: 0.7, h: 0.95 };
       case 'puddle': { const d = Math.min(3.2, rand(1.6, 2.2) + (speed - BASE_SPEED) * 0.03); return { type, lane, x, z, w: 1.7, d, h: 0 }; }
     }
