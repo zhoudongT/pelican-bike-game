@@ -565,6 +565,7 @@
   const JUMP_KEYS = ['Space', 'ArrowUp', 'KeyW'];
   window.addEventListener('keydown', e => {
     const k = e.code;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (state !== 'playing' && (k === 'Enter' || k === 'Space') && e.target.closest && e.target.closest('a, button')) return;
     if (JUMP_KEYS.includes(k)) {
       e.preventDefault();
