@@ -1,13 +1,16 @@
 # 鹈鹕骑车 · Pelican on a Bike
 
-单文件 HTML5 Canvas 横版跑酷小游戏，无任何外部依赖（图形用 Canvas 绘制，音效用 Web Audio API 生成）。
+HTML5 跑酷小游戏，两个版本都是单文件、无任何外部依赖（音效用 Web Audio API 生成）：
+
+- `pelican-bike-game/index.html`：2D 横版卷轴（Canvas 2D）
+- `pelican-bike-game/3d.html`：3D 三车道追尾视角（原生 WebGL，自写渲染器，卡通着色 + 雾效）
 
 ## 运行
 
-- 直接双击打开 `pelican-bike-game/index.html`，或
+- 直接双击打开 `pelican-bike-game/index.html`（2D）或 `pelican-bike-game/3d.html`（3D），或
 - 本地预览：`cd pelican-bike-game && python -m http.server 8000`，然后访问 http://localhost:8000
 
-## 操作
+## 操作（2D）
 
 | 操作 | 键盘 | 鼠标 / 触屏 |
 | --- | --- | --- |
@@ -24,3 +27,15 @@
 - 滑翔能量有限，落地后自动恢复。
 - 速度随时间逐渐加快，障碍物出现得更频繁。
 - 最高分保存在 `localStorage`。
+
+## 3D 版操作
+
+| 操作 | 键盘 | 触屏 / 鼠标 |
+| --- | --- | --- |
+| 换车道 | ← → / A D | 左右滑动 |
+| 跳跃 | 空格 / ↑ / W | 轻点 / 上滑 |
+| 滑翔（下落时） | 按住跳跃键 | 按住屏幕 |
+| 快速落地 | ↓ / S | 下滑 |
+| 暂停 / 静音 / 重开 | P / M / R | — |
+
+3D 版每排障碍最多占两条车道，总有一条路可走；双层木箱跳不过，只能换道躲开。最高分单独保存。
