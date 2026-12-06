@@ -245,6 +245,7 @@
     }
     burst(player.x, player.y - 60, 18, ['#ffffff', '#eceff1', '#cfd8dc'], 260, 'feather');
 
+    score = Math.floor(distance / 20) + fishScore;
     const isNew = score > best;
     if (isNew) { best = score; saveBest(best); }
     $('finalScore').textContent = score;

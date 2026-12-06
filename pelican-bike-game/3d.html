@@ -531,6 +531,7 @@
     if (kind === 'splash') { Sound.splash(); burst(p.x, 0.1, -0.5, 30, C.water2, 7, true); }
     else Sound.crash();
     burst(p.x, 1.3, 0, 22, C.white, 5, false, true);
+    score = Math.floor(distance) + fishScore;
     const isNew = score > best;
     if (isNew) { best = score; saveBest(best); }
     $('finalScore').textContent = score;
