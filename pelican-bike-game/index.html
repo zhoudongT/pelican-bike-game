@@ -281,7 +281,7 @@
 
   const JUMP_KEYS = ['Space', 'ArrowUp', 'KeyW'];
   window.addEventListener('keydown', e => {
-    if ((e.code === 'Enter' || e.code === 'Space') && e.target.closest && e.target.closest('a, button')) return;
+    if (state !== 'playing' && (e.code === 'Enter' || e.code === 'Space') && e.target.closest && e.target.closest('a, button')) return;
     if (JUMP_KEYS.includes(e.code)) {
       e.preventDefault();
       if (!e.repeat) press();
