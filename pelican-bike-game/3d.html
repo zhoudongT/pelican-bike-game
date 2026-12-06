@@ -601,7 +601,7 @@
     const dx = e.clientX - ptr.x, dy = e.clientY - ptr.y;
     if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(dy)) { ptr.acted = true; changeLane(dx > 0 ? 1 : -1); }
     else if (dy < -SWIPE) { ptr.acted = true; input.held = true; jumpPress(); }
-    else if (dy > SWIPE && state === 'playing' && !player.onGround) { ptr.acted = true; player.vy = Math.min(player.vy, -16); }
+    else if (dy > SWIPE) { ptr.acted = true; if (state === 'playing' && !player.onGround) player.vy = Math.min(player.vy, -16); }
   });
   function endPtr(e) {
     if (!ptr || ptr.id !== e.pointerId) return;
